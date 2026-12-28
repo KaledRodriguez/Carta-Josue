@@ -1,0 +1,92 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #050a06;
+    color: #24ff6a;
+    font-family: "VT323", monospace;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    display: grid;
+    place-items: center;
+}
+
+.pantalla {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.latido {
+    display: inline-block;
+    animation: palpitar-arcade 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes palpitar-arcade {
+    0%, 100% {
+        transform: scale(1);
+    }
+    18% {
+        transform: scale(1.18);
+    }
+    32% {
+        transform: scale(0.97);
+    }
+    48% {
+        transform: scale(1.1);
+    }
+}
+
+.sobre-btn {
+    display: inline-block;
+    border-radius: 6px;
+    transition: transform 0.15s ease;
+}
+
+.sobre-btn img {
+    display: block;
+    width: clamp(120px, 22vw, 220px);
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 10px rgba(36, 255, 106, 0.35));
+    transition: filter 0.15s ease;
+}
+
+.sobre-btn:hover{
+    transform: scale(1.08);
+    outline: none;
+}
+.sobre-btn:focus-visible {
+    transform: scale(1.08);
+    outline: 2px solid #24ff6a;
+    outline-offset: 8px;
+}
+
+.sobre-btn:hover img,
+.sobre-btn:focus-visible img {
+    filter: drop-shadow(0 0 18px rgba(36, 255, 106, 0.7));
+}
+
+.sobre-btn:active {
+    transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .latido,
+    .sobre-btn,
+    .sobre-btn img {
+        animation: none;
+        transition: none;
+    }
+}
+h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: normal;
+}
+
+p {
+    margin: 0;
+    font-size: 0.45em;
+}
